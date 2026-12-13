@@ -5,6 +5,7 @@ from collections import Counter
 from urllib.request import Request,urlopen
 from html import escape
 import os,json
+from hashlib import sha256
 USER='veeresh745'
 def api(path,body=None):
     req=Request('https://api.github.com/'+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json','User-Agent':'profile-activity'},data=json.dumps(body).encode() if body else None)
@@ -44,8 +45,8 @@ def render(values,langs,date):
     label(1164,199,'Public code by bytes',20,'#b6bfc6','end')
     colors=[accent,'#ebedf0','#98a1ae','#64727b','#48545b','#373d43']
     total=sum(langs.values())
-    items=langs.most_common(5)
-    if len(langs)>5:items.append(('Other',total-sum(n for _,n in items)))
+    items=langs.most_common(5) if total else []
+    if total and len(langs)>5:items.append(('Other',total-sum(n for _,n in items)))
     x=36
     for i,(name,n) in enumerate(items):
         p = n / total
@@ -102,8 +103,25 @@ def streak_card(numbers,stamp):
     out.append(f'<text x="600" y="233" font-size="18" fill="#99dbce">PUBLIC CALENDAR   ·   ALL TIME   ·   {escape(stamp)}</text></svg>')
     return ''.join(out)
 def publish(values,langs,date,stats):
-    Path('assets/activity.svg').write_text(render(values,langs,date))
-    Path('assets/streaks.svg').write_text(streak_card(stats,date))
-    section('METRICS','<img src="./assets/streaks.svg" width="100%" alt="Total contributions, current streak and longest streak">\n\n<img src="./assets/activity.svg" width="100%" alt="Commits, pull requests, recent pushes and language breakdown">\n\n<sub>Streaks use public calendar days in UTC. Today can still be in progress. Pushes cover the last 30 days within the latest 300 public events. Language shares exclude forks and this profile.</sub>')
+    streaks = streak_card(stats, date)
+    activity = render(values, langs, date)
+    # Keep the standalone streak file for the existing workflow.
+    Path('assets/streaks.svg').write_text(streaks)
+    top = streaks[streaks.index('<g '):streaks.rindex('<text x="600" y="233"')]
+    bottom = activity[activity.index('<text x="36" y="46"'):].removesuffix('</svg>')
+    card = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="585" viewBox="0 0 1200 585">'
+        '<rect width="1200" height="585" rx="15" fill="#060708"/>'
+        '<g font-family="DejaVu Sans,sans-serif" text-anchor="middle">' + top + '</g>'
+        '<path d="M36 208H1164" stroke="#30373a" stroke-width="2"/>'
+        '<g transform="translate(0 205)">' + bottom + '</g></svg>'
+    ).replace('Total contributions', 'All-time contributions').replace('Pushes · 30 days*', 'Recent pushes · 30 days')
+    Path('assets/activity.svg').write_text(card)
+    version = sha256(card.encode()).hexdigest()[:12]
+    src = f'https://raw.githubusercontent.com/{USER}/{USER}/main/assets/activity.svg?v={version}'
+    section('METRICS', f'<img src="{src}" width="100%" alt="Public contributions, current and longest streaks, commits, pull requests, pushes and most used languages">')
+    readme = Path('README.md')
+    readme.write_text(readme.read_text().replace('[Contributions](#github-activity)', '[GitHub stats](#github-stats)'))
+    print('Published single stats card', version)
 if __name__=='__main__':
     publish(*collect(), lifetime(datetime.now(timezone.utc)))
