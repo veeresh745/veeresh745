@@ -8,7 +8,7 @@
 
 I work with **Java, Spring Boot, React and TypeScript**. Lately I’ve been asking where AI helps and how to catch it when it gets something wrong.
 
-[Selected projects](#selected-projects) &nbsp; · &nbsp; [Contributions](#github-activity) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/veeresh-soni) &nbsp; · &nbsp; [Email](mailto:veereshsoni913@gmail.com) &nbsp; · &nbsp; [All repositories ↗](https://github.com/veeresh745?tab=repositories)
+[Selected projects](#selected-projects) &nbsp; · &nbsp; [GitHub stats](#github-stats) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/veeresh-soni) &nbsp; · &nbsp; [Email](mailto:veereshsoni913@gmail.com) &nbsp; · &nbsp; [All repositories ↗](https://github.com/veeresh745?tab=repositories)
 
 ## Selected projects
 
@@ -72,11 +72,7 @@ Both work offline. You can also [read the Python behind the activity panel](./sc
 ## GitHub stats
 
 <!-- METRICS:START -->
-<img src="./assets/streaks.svg" width="100%" alt="Total contributions, current streak and longest streak">
-
-<img src="./assets/activity.svg" width="100%" alt="Commits, pull requests, recent pushes and language breakdown">
-
-<sub>Streaks use public calendar days in UTC. Today can still be in progress. Pushes cover the last 30 days within the latest 300 public events. Language shares exclude forks and this profile.</sub>
+<img src="https://raw.githubusercontent.com/veeresh745/veeresh745/main/assets/activity.svg?v=6e64a32dec38" width="100%" alt="Public contributions, current and longest streaks, commits, pull requests, pushes and most used languages">
 <!-- METRICS:END -->
 
 ## What I’m building
