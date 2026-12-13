@@ -74,7 +74,7 @@ Both work offline. You can also [read the Python behind the activity panel](./sc
 <!-- METRICS:START -->
 <img src="./assets/streaks.svg" width="100%" alt="Total contributions, current streak and longest streak">
 
-<img src="./assets/activity.svg" width="100%" alt="Yearly GitHub stats, calendar and language breakdown">
+<img src="./assets/activity.svg" width="100%" alt="Commits, pull requests, recent pushes and language breakdown">
 
 <sub>Streaks use public calendar days in UTC. Today can still be in progress. Pushes cover the last 30 days within the latest 300 public events. Language shares exclude forks and this profile.</sub>
 <!-- METRICS:END -->
