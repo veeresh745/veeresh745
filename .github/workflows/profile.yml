@@ -1,0 +1,37 @@
+name: Refresh profile
+on:
+workflow_dispatch:
+schedule:
+- cron: '23 5 * * *'
+push:
+paths:
+- '.github/workflows/profile.yml'
+- 'scripts/activity.py'
+- 'README.md'
+permissions:
+contents: write
+concurrency:
+group: profile-refresh
+cancel-in-progress: false
+jobs:
+refresh:
+if: github.repository == 'veeresh745/veeresh745' && github.ref_name == github.event.repository.default_branch
+runs-on: ubuntu-latest
+timeout-minutes: 10
+steps:
+- uses: actions/checkout@v4
+with:
+ref: ${{ github.event.repository.default_branch }}
+- name: Generate public activity and language panels
+env:
+GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+run: python3 scripts/activity.py
+- name: Publish changed panels
+run: |
+git config user.name 'github-actions[bot]'
+git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+git add README.md assets/activity.svg assets/streaks.svg
+if ! git diff --cached --quiet; then
+git commit -m "Refresh public profile widgets"
+git push
+fi
