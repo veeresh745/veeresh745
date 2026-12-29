@@ -72,7 +72,7 @@ Both work offline. You can also [read the Python behind the activity panel](./sc
 ## GitHub stats
 
 <!-- METRICS:START -->
-<img src="https://raw.githubusercontent.com/veeresh745/veeresh745/main/assets/activity.svg?v=e85a3e1b4aee" width="100%" alt="Public contributions, current and longest streaks, commits, pull requests, pushes and most used languages">
+<img src="https://raw.githubusercontent.com/veeresh745/veeresh745/main/assets/activity.svg?v=7d04f1cdee0a" width="100%" alt="Public contributions, current and longest streaks, commits, pull requests, pushes and most used languages">
 <!-- METRICS:END -->
 
 ## What I’m building
